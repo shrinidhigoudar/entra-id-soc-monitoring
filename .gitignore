@@ -1,0 +1,17 @@
+# Private logs and raw exports
+*.log
+*.evtx
+*entra-signins*.csv
+Entra-SOC-Private/
+
+# Secrets and credentials
+.env
+*.pem
+*.key
+*.pfx
+*.p12
+secrets/
+
+# Temporary files
+*.tmp
+*.bak

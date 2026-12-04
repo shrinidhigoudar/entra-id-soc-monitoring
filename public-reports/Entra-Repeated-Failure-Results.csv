@@ -1,0 +1,3 @@
+"Username","IPAddress","TotalFailures","MaxFailuresIn5Minutes","WindowStartUTC","WindowEndUTC","ThresholdMet","PrivilegedAccount","Priority"
+"User-03","REDACTED","8","3","2026-11-22 18:37:19","2026-11-22 18:42:11","False","True","MEDIUM"
+"User-04","REDACTED","1","1","2026-11-22 18:07:15","2026-11-22 18:07:15","False","True","MEDIUM"
