@@ -1,24 +1,32 @@
-\# Microsoft Entra ID – Sign-in Investigation Report
+# Microsoft Entra ID – Sign-in Investigation Report
 
 
 
-\## 1. Investigation Overview
+## 1. Investigation Overview
 
 
 
-\*\*Investigation type:\*\* Authentication and failed sign-in analysis  
-
-\*\*Platform:\*\* Microsoft Entra ID  
-
-\*\*Analysis tool:\*\* PowerShell 7  
-
-\*\*Dataset:\*\* Exported Entra ID sign-in logs  
-
-\*\*Total events analyzed:\*\* 62
+**Investigation type:** Authentication and failed sign-in analysis
 
 
 
-\### Objective
+**Platform:** Microsoft Entra ID
+
+
+
+**Analysis tool:** PowerShell 7
+
+
+
+**Dataset:** Exported Entra ID sign-in logs
+
+
+
+**Total events analyzed:** 62
+
+
+
+### Objective
 
 
 
@@ -26,7 +34,7 @@ The objective was to investigate failed authentication attempts, identify repeat
 
 
 
-\## 2. Dataset Summary
+## 2. Dataset Summary
 
 
 
@@ -44,31 +52,43 @@ The exported dataset contained 62 sign-in events.
 
 | Interrupted | 14 |
 
-| \*\*Total\*\* | \*\*62\*\* |
+| **Total** | **62** |
 
 
 
-\## 3. Finding 1 – Repeated Failures on Breakglass Administrator
+## 3. Finding 1 – Repeated Failures on Breakglass Administrator
 
 
 
-\*\*Account:\*\* breakglass-admin  
-
-\*\*Failed attempts:\*\* 8  
-
-\*\*Error code:\*\* 50199  
-
-\*\*Application:\*\* Microsoft Graph Command Line Tools  
-
-\*\*Authentication flow:\*\* Device Code Flow  
-
-\*\*Source IP:\*\* 203.0.113.10  
-
-\*\*Reported location:\*\* Darmstadt-Kranichstein, Hessen, Germany
+**Account:** breakglass-admin
 
 
 
-\### Observation
+**Failed attempts:** 8
+
+
+
+**Error code:** 50199
+
+
+
+**Application:** Microsoft Graph Command Line Tools
+
+
+
+**Authentication flow:** Device Code Flow
+
+
+
+**Source IP:** 203.0.113.10
+
+
+
+**Reported location:** Darmstadt-Kranichstein, Hessen, Germany
+
+
+
+### Observation
 
 
 
@@ -88,7 +108,7 @@ The maximum number of failures within any rolling five-minute window was three.
 
 
 
-\### Assessment
+### Assessment
 
 
 
@@ -100,25 +120,35 @@ The available evidence does not confirm a malicious attack.
 
 
 
-\## 4. Finding 2 – Administrator Consent Failure
+## 4. Finding 2 – Administrator Consent Failure
 
 
 
-\*\*Account:\*\* lab-admin  
-
-\*\*Failed attempts:\*\* 1  
-
-\*\*Error code:\*\* 90095  
-
-\*\*Application:\*\* Microsoft Graph Command Line Tools  
-
-\*\*Authentication flow:\*\* Device Code Flow  
-
-\*\*Source IP:\*\* 203.0.113.10
+**Account:** lab-admin
 
 
 
-\### Observation
+**Failed attempts:** 1
+
+
+
+**Error code:** 90095
+
+
+
+**Application:** Microsoft Graph Command Line Tools
+
+
+
+**Authentication flow:** Device Code Flow
+
+
+
+**Source IP:** 203.0.113.10
+
+
+
+### Observation
 
 
 
@@ -134,7 +164,7 @@ No successful event with the same correlation ID was identified within five minu
 
 
 
-\### Assessment
+### Assessment
 
 
 
@@ -142,7 +172,7 @@ The failure was consistent with an application permission consent issue during l
 
 
 
-\## 5. Detection Logic
+## 5. Detection Logic
 
 
 
@@ -150,7 +180,7 @@ The PowerShell analyzer implemented two main detection methods.
 
 
 
-\### Detection 1 – Failure and Success Correlation
+### Detection 1 – Failure and Success Correlation
 
 
 
@@ -162,11 +192,11 @@ A failed event was marked as correlated when a successful event with the same co
 
 
 
-\*\*Result:\*\* 8 correlated failures and 1 uncorrelated failure.
+**Result:** 8 correlated failures and 1 uncorrelated failure.
 
 
 
-\### Detection 2 – Rolling Five-Minute Failure Detection
+### Detection 2 – Rolling Five-Minute Failure Detection
 
 
 
@@ -178,11 +208,11 @@ The configured detection threshold was five or more failures.
 
 
 
-\*\*Result:\*\* No account and IP group reached the configured threshold.
+**Result:** No account and IP group reached the configured threshold.
 
 
 
-\## 6. Overall Investigation Results
+## 6. Overall Investigation Results
 
 
 
@@ -208,7 +238,7 @@ The configured detection threshold was five or more failures.
 
 
 
-\## 7. Conclusion
+## 7. Conclusion
 
 
 
@@ -228,36 +258,36 @@ Based on the available lab data, neither finding was confirmed as a malicious at
 
 
 
-\## 8. Limitations
+## 8. Limitations
 
 
 
-\- The investigation used an exported dataset rather than continuous monitoring.
+- The investigation used an exported dataset rather than continuous monitoring.
 
-\- Correlation IDs help connect authentication events but do not independently prove that activity is legitimate.
+- Correlation IDs help connect authentication events but do not independently prove that activity is legitimate.
 
-\- The five-minute threshold is a basic detection rule and may not identify every attack pattern.
+- The five-minute threshold is a basic detection rule and may not identify every attack pattern.
 
-\- Further investigation would be required to determine whether unexpected activity was malicious.
-
-
-
-\## 9. Skills Demonstrated
+- Further investigation would be required to determine whether unexpected activity was malicious.
 
 
 
-\- Microsoft Entra ID sign-in log investigation
+## 9. Skills Demonstrated
 
-\- PowerShell automation
 
-\- Authentication event correlation
 
-\- Repeated failed-login detection
+- Microsoft Entra ID sign-in log investigation
 
-\- Privileged account monitoring
+- PowerShell automation
 
-\- Security incident documentation
+- Authentication event correlation
 
-\- SOC investigation and reporting
+- Repeated failed-login detection
+
+- Privileged account monitoring
+
+- Security incident documentation
+
+- SOC investigation and reporting
 
 
